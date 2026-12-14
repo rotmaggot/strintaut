@@ -1,0 +1,11 @@
+[package]
+name = "strintaut_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+# cdylib for Android and ios, staticlib for Linux
+crate-type = ["staticlib", "cdylib"]
+
+[dependencies]
+flutter_rust_bridge = "2"
