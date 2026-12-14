@@ -7,9 +7,5 @@ pub fn test_connection() -> String {
 
 #[frb(sync)]
 pub fn detect_pitch(samples: Vec<f32>, sample_rate: i32) -> Option<f32> {
-    // Temp. Later code YIN/MPM there
-    if samples.is_empty() {
-        return None;
-    }
-    Some(440.0)
+    crate::yin::yin_pitch(&samples, sample_rate as u32, 0.15).map(|p| p.freq_hz)
 }
